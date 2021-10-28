@@ -39,12 +39,12 @@ namespace AspNet.Security.OAuth.Patreon
 
             if (Options.Fields.Count > 0)
             {
-                endpoint = QueryHelpers.AddQueryString(endpoint, "fields[user]", string.Join(",", Options.Fields));
+                endpoint = QueryHelpers.AddQueryString(endpoint, "fields[user]", string.Join(',', Options.Fields));
             }
 
             if (Options.Includes.Count > 0)
             {
-                endpoint = QueryHelpers.AddQueryString(endpoint, "include", string.Join(",", Options.Includes));
+                endpoint = QueryHelpers.AddQueryString(endpoint, "include", string.Join(',', Options.Includes));
             }
 
             using var request = new HttpRequestMessage(HttpMethod.Get, endpoint);
@@ -69,7 +69,7 @@ namespace AspNet.Security.OAuth.Patreon
             var context = new OAuthCreatingTicketContext(principal, properties, Context, Scheme, Options, Backchannel, tokens, payload.RootElement);
             context.RunClaimActions(payload.RootElement.GetProperty("data"));
 
-            await Options.Events.CreatingTicket(context);
+            await Events.CreatingTicket(context);
             return new AuthenticationTicket(context.Principal!, context.Properties, Scheme.Name);
         }
     }

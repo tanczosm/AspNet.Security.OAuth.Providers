@@ -103,7 +103,7 @@ namespace AspNet.Security.OAuth.Deezer
             var context = new OAuthCreatingTicketContext(principal, properties, Context, Scheme, Options, Backchannel, tokens, payload.RootElement);
             context.RunClaimActions();
 
-            await Options.Events.CreatingTicket(context);
+            await Events.CreatingTicket(context);
             return new AuthenticationTicket(context.Principal!, context.Properties, Scheme.Name);
         }
 
@@ -140,6 +140,6 @@ namespace AspNet.Security.OAuth.Deezer
 
         /// <inheritdoc/>
         protected override string FormatScope([NotNull] IEnumerable<string> scopes)
-            => string.Join(",", scopes);
+            => string.Join(',', scopes);
     }
 }

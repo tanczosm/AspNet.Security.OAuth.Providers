@@ -46,7 +46,7 @@ namespace AspNet.Security.OAuth.LinkedIn
             // If at least one field is specified, append the fields to the endpoint URL.
             if (fields.Count > 0)
             {
-                requestUri = QueryHelpers.AddQueryString(requestUri, "projection", $"({string.Join(",", fields)})");
+                requestUri = QueryHelpers.AddQueryString(requestUri, "projection", $"({string.Join(',', fields)})");
             }
 
             using var request = new HttpRequestMessage(HttpMethod.Get, requestUri);
@@ -81,7 +81,7 @@ namespace AspNet.Security.OAuth.LinkedIn
                 }
             }
 
-            await Options.Events.CreatingTicket(context);
+            await Events.CreatingTicket(context);
             return new AuthenticationTicket(context.Principal!, context.Properties, Scheme.Name);
         }
 
